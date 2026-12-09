@@ -1,0 +1,16 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZR_AGENCYTP",
+      "ZZZ_P_AGENCY_REVIEW_AVG",
+      "I_COUNTRY",
+      "I_COUNTRYTEXT"
+    ],
+    "ASSOCIATED": [
+      "ZZZ_C_AGENCY_REVIEWTP"
+    ],
+    "BASE": [
+      "ZR_AGENCYTP"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+@EndUserText.label: 'Travel Entity'
+@ObjectModel.leadingEntity.name: 'ZC_TravelTP_CD'
+define service ZUI_Travel_O4_CD {
+  expose ZC_TravelTP_CD  as Travel;
+  expose ZC_BookingTP_CD as Booking;
+}

@@ -1,0 +1,11 @@
+@EndUserText.label: 'Mapping role for ZC_BookingTP_CD'
+@MappingRole: true
+define role ZC_BookingTP_CD {
+  grant
+    select
+      on
+        ZC_BookingTP_CD
+          where
+            inheriting conditions from entity ZR_BookingTP_CD default true;
+            
+}

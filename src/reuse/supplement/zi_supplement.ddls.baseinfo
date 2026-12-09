@@ -1,0 +1,12 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZSUPPLEMENT"
+    ],
+    "ASSOCIATED": [
+      "ZI_SUPPLEMENTCATEGORY_VH",
+      "ZI_SUPPLEMENTTEXT",
+      "I_CURRENCY"
+    ]
+  }
+}

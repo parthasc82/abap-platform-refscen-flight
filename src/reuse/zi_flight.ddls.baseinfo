@@ -1,0 +1,12 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZFLIGHT"
+    ],
+    "ASSOCIATED": [
+      "ZI_CARRIER",
+      "ZI_CONNECTION",
+      "I_CURRENCY"
+    ]
+  }
+}

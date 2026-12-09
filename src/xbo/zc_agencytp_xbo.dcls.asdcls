@@ -1,0 +1,11 @@
+@EndUserText.label: 'Mapping role for ZC_AGENCYTP_XBO'
+@MappingRole: true
+define role ZC_AGENCYTP_XBO {
+  grant
+    select
+      on
+        ZC_AGENCYTP_XBO
+          where
+            inheriting conditions from entity ZR_AGENCYTP_XBO;
+            
+}

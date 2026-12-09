@@ -1,0 +1,12 @@
+@EndUserText.label: 'Service definition for managing travels'
+@ObjectModel.leadingEntity.name: 'ZC_Travel_Approver_M'
+define service ZUI_TRAVEL_Approver_M {
+  expose ZC_Travel_Approver_M as Travel;
+  expose ZC_Booking_Approver_M as Booking;
+  expose ZI_Customer_StdVH as Passenger;
+  expose ZI_Agency_StdVH as TravelAgency;
+  expose I_CurrencyStdVH as Currency;
+  expose I_CountryVH as Country;
+  expose ZI_Overall_Status_VH as OverallStatus;
+  expose ZI_Booking_Status_VH as BookingStatus;
+}

@@ -1,0 +1,11 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZSUPPL_TEXT"
+    ],
+    "ASSOCIATED": [
+      "ZI_SUPPLEMENT",
+      "I_LANGUAGE"
+    ]
+  }
+}

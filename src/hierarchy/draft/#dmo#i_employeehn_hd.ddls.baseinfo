@@ -1,8 +1,0 @@
-{
-  "BASEINFO": {
-    "FROM": [
-      "/DMO/I_EMPLOYEE_HD",
-      "DDDDL_HIERARCHY"
-    ]
-  }
-}

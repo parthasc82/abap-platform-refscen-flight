@@ -1,0 +1,13 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZR_AGENCYTP"
+    ],
+    "ASSOCIATED": [
+      "ZZZ_I_AGENCY_REVIEWTP"
+    ],
+    "BASE": [
+      "ZR_AGENCYTP"
+    ]
+  }
+}

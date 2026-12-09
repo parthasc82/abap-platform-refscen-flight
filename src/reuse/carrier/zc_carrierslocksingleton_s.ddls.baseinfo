@@ -1,0 +1,14 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZI_CARRIERSLOCKSINGLETON_S"
+    ],
+    "ASSOCIATED": [
+      "ZC_CARRIER_S",
+      "ZI_CARRIER_S"
+    ],
+    "BASE": [
+      "ZI_CARRIERSLOCKSINGLETON_S"
+    ]
+  }
+}

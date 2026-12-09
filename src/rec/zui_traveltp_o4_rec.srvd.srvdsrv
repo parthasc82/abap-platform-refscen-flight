@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Recommendations'
+define service ZUI_TRAVELTP_O4_REC {
+  expose zc_traveltp_rec as Travel;
+}

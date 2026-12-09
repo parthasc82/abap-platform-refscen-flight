@@ -1,0 +1,10 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZOALL_STAT_T"
+    ],
+    "ASSOCIATED": [
+      "ZI_OVERALL_STATUS_VH"
+    ]
+  }
+}

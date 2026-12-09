@@ -1,0 +1,3 @@
+extend service ZUI_AGENCY with {
+  expose ZZZ_C_Agency_ReviewTP as ZZZ_Review;
+}

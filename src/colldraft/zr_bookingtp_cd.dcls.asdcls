@@ -1,0 +1,11 @@
+@EndUserText.label: 'Mapping role for ZR_BookingTP_CD'
+@MappingRole: true
+define role ZR_BookingTP_CD {
+  grant
+    select
+      on
+        ZR_BookingTP_CD
+          where
+            true;
+            
+}

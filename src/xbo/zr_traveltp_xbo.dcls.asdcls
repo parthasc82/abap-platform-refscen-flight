@@ -1,0 +1,11 @@
+@EndUserText.label: 'Mapping role for ZR_TRAVELTP_XBO'
+@MappingRole: true
+define role ZR_TRAVELTP_XBO {
+  grant
+    select
+      on
+        ZR_TRAVELTP_XBO
+          where
+            true;
+            
+}

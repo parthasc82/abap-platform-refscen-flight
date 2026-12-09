@@ -1,0 +1,9 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZI_AGENCY_HD",
+      "I_COUNTRY",
+      "I_COUNTRYTEXT"
+    ]
+  }
+}

@@ -1,8 +1,0 @@
-{
-  "BASEINFO": {
-    "FROM": [
-      "/DMO/E_AGENCY",
-      "/DMO/I_AGENCY"
-    ]
-  }
-}

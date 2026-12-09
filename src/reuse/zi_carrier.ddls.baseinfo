@@ -1,0 +1,10 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZCARRIER"
+    ],
+    "ASSOCIATED": [
+      "I_CURRENCY"
+    ]
+  }
+}

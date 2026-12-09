@@ -1,0 +1,7 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZAGENCY_D"
+    ]
+  }
+}

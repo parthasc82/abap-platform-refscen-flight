@@ -1,0 +1,11 @@
+@EndUserText.label: 'Mapping role for ZR_TravelTPDraft_CD'
+@MappingRole: true
+define role ZR_TravelDraft_CD {
+  grant
+    select
+      on
+        ZR_TravelDraft_CD
+          where
+            inheriting conditions from entity ZR_TravelTP_CD;
+            
+}

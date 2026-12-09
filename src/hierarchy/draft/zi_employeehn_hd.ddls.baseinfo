@@ -1,0 +1,8 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZI_EMPLOYEE_HD",
+      "DDDDL_HIERARCHY"
+    ]
+  }
+}

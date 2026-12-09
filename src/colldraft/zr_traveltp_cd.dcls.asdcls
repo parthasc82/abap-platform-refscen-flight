@@ -1,0 +1,11 @@
+@EndUserText.label: 'Mapping role for ZR_TravelTP_CD'
+@MappingRole: true
+define role ZR_TravelTP_CD {
+  grant
+    select
+      on
+        ZR_TravelTP_CD
+          where
+            true;
+            
+}

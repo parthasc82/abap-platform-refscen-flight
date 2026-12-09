@@ -1,0 +1,5 @@
+CLASS zbp_r_traveltp_xbo DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zr_traveltp_xbo.
+ENDCLASS.
+
+CLASS zbp_r_traveltp_xbo IMPLEMENTATION.
+ENDCLASS.

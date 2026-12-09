@@ -1,0 +1,11 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZCONNECTION"
+    ],
+    "ASSOCIATED": [
+      "ZI_AIRPORT",
+      "ZI_CARRIER"
+    ]
+  }
+}

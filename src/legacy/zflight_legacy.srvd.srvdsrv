@@ -1,0 +1,4 @@
+@EndUserText.label: 'ZFLIGHT_LEGACY'
+define service ZFLIGHT_LEGACY {
+  expose ZFLIGHT_LEGACY;
+}

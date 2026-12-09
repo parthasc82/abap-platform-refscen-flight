@@ -1,0 +1,13 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZBOOK_SUPPL"
+    ],
+    "ASSOCIATED": [
+      "ZI_BOOKING_U",
+      "ZI_SUPPLEMENT",
+      "ZI_SUPPLEMENTTEXT",
+      "ZI_TRAVEL_U"
+    ]
+  }
+}

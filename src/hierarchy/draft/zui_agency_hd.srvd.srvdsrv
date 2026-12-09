@@ -1,0 +1,7 @@
+@EndUserText.label: 'Agency'
+@ObjectModel.leadingEntity.name: 'ZC_AgencyTP_HD'
+define service ZUI_Agency_HD {
+  expose ZC_AgencyTP_HD   as Agency;
+  expose ZC_EmployeeTP_HD as Employee;
+  expose I_CurrencyStdVH      as Currency;
+}

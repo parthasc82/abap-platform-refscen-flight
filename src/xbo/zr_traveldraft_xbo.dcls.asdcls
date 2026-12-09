@@ -1,0 +1,11 @@
+@EndUserText.label: 'Mapping role for ZR_TRAVELDRAFT_XBO'
+@MappingRole: true
+define role ZR_TRAVELDRAFT_XBO {
+  grant
+    select
+      on
+        ZR_TRAVELDRAFT_XBO
+          where
+            inheriting conditions from entity ZR_TRAVELTP_XBO;
+            
+}

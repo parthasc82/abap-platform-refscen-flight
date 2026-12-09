@@ -1,0 +1,23 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZI_BOOKING_M",
+      "ZI_BOOKING_STATUS_VH",
+      "ZI_BOOKING_STATUS_VH_TEXT",
+      "ZI_CARRIER",
+      "ZI_CUSTOMER"
+    ],
+    "ASSOCIATED": [
+      "ZC_BOOKSUPPL_PROCESSOR_M",
+      "ZC_TRAVEL_PROCESSOR_M",
+      "ZI_BOOKING_STATUS_VH",
+      "ZI_BOOKSUPPL_M",
+      "ZI_CARRIER",
+      "ZI_CUSTOMER",
+      "ZI_TRAVEL_M"
+    ],
+    "BASE": [
+      "ZI_BOOKING_M"
+    ]
+  }
+}

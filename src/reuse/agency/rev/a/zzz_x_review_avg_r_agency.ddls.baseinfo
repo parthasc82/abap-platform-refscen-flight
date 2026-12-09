@@ -1,0 +1,11 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZE_AGENCY",
+      "ZI_AGENCY"
+    ],
+    "ASSOCIATED": [
+      "ZZZ_P_AGENCY_REVIEW_AVG"
+    ]
+  }
+}

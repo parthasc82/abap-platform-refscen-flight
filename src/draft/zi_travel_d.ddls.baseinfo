@@ -1,0 +1,18 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZR_TRAVEL_D"
+    ],
+    "ASSOCIATED": [
+      "ZI_AGENCY",
+      "ZI_BOOKING_D",
+      "ZI_CUSTOMER",
+      "ZI_OVERALL_STATUS_VH",
+      "ZR_BOOKING_D",
+      "I_CURRENCY"
+    ],
+    "BASE": [
+      "ZR_TRAVEL_D"
+    ]
+  }
+}

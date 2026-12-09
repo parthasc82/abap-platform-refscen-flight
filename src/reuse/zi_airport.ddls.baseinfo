@@ -1,0 +1,10 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZAIRPORT"
+    ],
+    "ASSOCIATED": [
+      "I_COUNTRY"
+    ]
+  }
+}

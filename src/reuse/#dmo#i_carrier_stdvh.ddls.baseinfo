@@ -1,9 +1,0 @@
-{
-  "BASEINFO": {
-    "FROM": [
-      "/DMO/I_CARRIER",
-      "I_CURRENCY",
-      "I_CURRENCYTEXT"
-    ]
-  }
-}

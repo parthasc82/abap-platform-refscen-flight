@@ -1,0 +1,6 @@
+extension using interface zi_agencytp;
+
+extend behavior for ZAgency
+{
+  managed event ZAgencyReviewCreatedCntct on ZAgencyReviewCreated parameter ZZZ_P_AgencyReview_Contact;
+}

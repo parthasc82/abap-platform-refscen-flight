@@ -1,0 +1,19 @@
+@EndUserText.label: 'Service definition for managing travels'
+@ObjectModel.leadingEntity.name: 'ZC_Travel_Processor_M'
+define service ZUI_TRAVEL_Processor_M {
+  expose ZC_Travel_Processor_M as Travel;
+  expose ZC_Booking_Processor_M as Booking;
+  expose ZC_BookSuppl_Processor_M as BookingSupplement;
+  expose ZI_Supplement_StdVH as Supplement;
+  expose ZI_SupplementCategory_VH as SupplementCategory;
+  expose ZI_Customer_StdVH as Passenger;
+  expose ZI_Agency_StdVH as TravelAgency;
+  expose ZI_Carrier_StdVH as Airline;
+  expose ZI_Connection_StdVH as FlightConnection;
+  expose ZI_Flight_StdVH as Flight;
+  expose ZI_Airport_StdVH as Airport;
+  expose ZI_Overall_Status_VH as OverallStatus;
+  expose ZI_Booking_Status_VH as BookingStatus;
+  expose I_CurrencyStdVH as Currency;
+  expose I_CountryVH as Country;
+}

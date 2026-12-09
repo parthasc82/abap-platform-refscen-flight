@@ -1,0 +1,7 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZACC_REC_H"
+    ]
+  }
+}

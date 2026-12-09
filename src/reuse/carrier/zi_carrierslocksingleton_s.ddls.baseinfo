@@ -1,0 +1,11 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "I_LANGUAGE",
+      "ZCARRIER"
+    ],
+    "ASSOCIATED": [
+      "ZI_CARRIER_S"
+    ]
+  }
+}

@@ -1,0 +1,284 @@
+"! @testing BDEF:ZZZ_X_COUNTRY_R_AGENCYTP
+CLASS ltcl_agency_w_cds_tdf DEFINITION FINAL FOR TESTING
+  DURATION SHORT
+  RISK LEVEL HARMLESS.
+
+  PRIVATE SECTION.
+
+    CLASS-DATA:
+      cds_test_environment TYPE REF TO if_cds_test_environment.
+
+    CLASS-METHODS:
+      "! Instantiate class under test and set up test double framework
+      class_setup,
+
+      "! Destroy test environment and test double
+      class_teardown.
+
+    DATA:
+      class_under_test TYPE REF TO lhc_agency.
+
+    METHODS:
+      "! Reset test double
+      setup,
+
+      "! Reset transactional buffer
+      teardown.
+
+    METHODS:
+      "! Checks if { @link ..lhc_agency.METH:validatecountry } behaves correctly
+      "! for all valid combinations.
+      validatecountry_valid FOR TESTING RAISING cx_static_check,
+
+      "! Checks if { @link ..lhc_agency.METH:validatecountry } behaves correctly
+      "! for all invalid combinations.
+      validatecountry_invalidnumber FOR TESTING RAISING cx_static_check,
+
+      "! Checks if { @link ..lhc_agency.METH:determineDiallingCode } behaves correctly
+      "! for all combinations.
+      determinecountrycode FOR TESTING RAISING cx_static_check,
+
+      "! Checks if { @link ..lhc_agency.METH:determineCountryCode } behaves correctly
+      "! for all combinations.
+      determinediallingcode FOR TESTING RAISING cx_static_check.
+ENDCLASS.
+
+
+CLASS ltcl_agency_w_cds_tdf IMPLEMENTATION.
+
+  METHOD class_setup.
+    cds_test_environment = cl_cds_test_environment=>create(
+                             i_for_entity                = 'zi_agencytp'
+                             i_select_base_dependencies = abap_true
+                           ).
+  ENDMETHOD.
+
+  METHOD class_teardown.
+    cds_test_environment->destroy( ).
+  ENDMETHOD.
+
+  METHOD setup.
+    CREATE OBJECT class_under_test FOR TESTING.
+    cds_test_environment->clear_doubles( ).
+  ENDMETHOD.
+
+  METHOD teardown.
+    ROLLBACK ENTITIES.                                 "#EC CI_ROLLBACK
+  ENDMETHOD.
+
+
+
+  METHOD validatecountry_valid.
+
+    DATA agency_mock_data TYPE STANDARD TABLE OF zagency.
+    agency_mock_data = VALUE #(
+        country_code = 'DE'
+        ( agency_id = '1' phone_number = '+49'     )
+        ( agency_id = '2' phone_number = '0049555' )
+        ( agency_id = '3' phone_number = ''        )
+      ).
+    cds_test_environment->insert_test_data( agency_mock_data ).
+
+    DATA reported TYPE RESPONSE FOR REPORTED LATE  zi_agencytp.
+
+    class_under_test->validatediallingcode(
+      EXPORTING
+        keys     = CORRESPONDING #( agency_mock_data MAPPING agencyid = agency_id EXCEPT * )
+      CHANGING
+        reported = reported
+    ).
+
+    cl_abap_unit_assert=>assert_not_initial( msg = 'reported' act = reported ).
+    cl_abap_unit_assert=>assert_equals(
+        msg = 'Reported has not the correct amount of messages'
+        exp = lines( agency_mock_data )
+        act = lines( reported-zagency )
+      ).
+
+  ENDMETHOD.
+
+  METHOD validatecountry_invalidnumber.
+    TYPES BEGIN OF ts_agency_test_data.
+    INCLUDE TYPE zagency.
+    TYPES t100 LIKE if_t100_message=>t100key.
+    TYPES END OF ts_agency_test_data.
+    TYPES tt_agency_test_data TYPE STANDARD TABLE OF ts_agency_test_data.
+
+    DATA:
+      agency_test_data          TYPE tt_agency_test_data,
+      agency_mock_data          TYPE STANDARD TABLE OF zagency,
+      reported                  TYPE RESPONSE FOR REPORTED LATE  zi_agencytp,
+      reported_with_message     TYPE STRUCTURE FOR REPORTED LATE zi_agencytp,
+      reported_clear_state_area TYPE STRUCTURE FOR REPORTED LATE zi_agencytp.
+
+    agency_test_data = VALUE #(
+        ( agency_id = '1' phone_number = '49'     country_code = 'DE'  t100 = CORRESPONDING #( zzz_cx_agency_country=>number_invalid      ) )
+        ( agency_id = '2' phone_number = '49'     country_code = 'D'   t100 = CORRESPONDING #( zzz_cx_agency_country=>number_invalid      ) )
+        ( agency_id = '3' phone_number = '+49'    country_code = 'D'   t100 = CORRESPONDING #( zzz_cx_agency_country=>combination_invalid ) )
+        ( agency_id = '4' phone_number = '008955' country_code = 'DE'  t100 = CORRESPONDING #( zzz_cx_agency_country=>combination_invalid ) )
+      ).
+    agency_mock_data = CORRESPONDING #( agency_test_data ).
+    cds_test_environment->insert_test_data( agency_mock_data ).
+
+
+    class_under_test->validatediallingcode(
+      EXPORTING
+        keys     = CORRESPONDING #( agency_test_data MAPPING agencyid = agency_id EXCEPT * )
+      CHANGING
+        reported = reported
+    ).
+
+    cl_abap_unit_assert=>assert_not_initial( act = reported ).
+    cl_abap_unit_assert=>assert_equals(
+        msg = 'Reported has not the correct amount of messages'
+        exp = 2 * lines( agency_test_data )
+        act = lines( reported-zagency )
+        quit = if_abap_unit_constant=>quit-no
+      ).
+
+    LOOP AT agency_test_data ASSIGNING FIELD-SYMBOL(<agency>).
+      CLEAR: reported_with_message, reported_clear_state_area.
+
+      LOOP AT reported-zagency INTO DATA(reported_line) USING KEY entity WHERE agencyid = <agency>-agency_id.
+        IF reported_line-%msg IS BOUND.
+          reported_with_message     = reported_line.
+        ELSE.
+          reported_clear_state_area = reported_line.
+        ENDIF.
+
+        cl_abap_unit_assert=>assert_equals(
+            exp = lhc_agency=>validate_dialling_code
+            act = reported_line-%state_area
+          ).
+        cl_abap_unit_assert=>assert_equals(
+             exp = <agency>-agency_id
+             act = reported_line-agencyid
+           ).
+        cl_abap_unit_assert=>assert_equals(
+            exp = if_abap_behv=>mk-off
+            act = reported_line-%is_draft
+          ).
+      ENDLOOP.
+
+      cl_abap_unit_assert=>assert_not_initial( act = reported_with_message      msg = |Message not found for Agency {          <agency>-agency_id }!| ).
+      cl_abap_unit_assert=>assert_not_initial( act = reported_clear_state_area  msg = |Invalidate State not found for Agency { <agency>-agency_id }!| ).
+
+      "check message
+      cl_abap_unit_assert=>assert_equals(
+          exp = if_abap_behv=>mk-on
+          act = reported_with_message-%element-phonenumber
+        ).
+      DATA(elements) = reported_with_message-%element.
+      elements-phonenumber = if_abap_behv=>mk-off.
+      cl_abap_unit_assert=>assert_initial( elements ).
+
+      cl_abap_unit_assert=>assert_equals(
+          exp = <agency>-t100
+          act = reported_with_message-%msg->if_t100_message~t100key
+        ).
+    ENDLOOP.
+
+  ENDMETHOD.
+
+
+  METHOD determinecountrycode.
+    TYPES BEGIN OF ts_agency_test_data.
+    INCLUDE TYPE zagency.
+    TYPES exp_country_code TYPE zagency-country_code.
+    TYPES END OF ts_agency_test_data.
+    TYPES tt_agency_test_data TYPE STANDARD TABLE OF ts_agency_test_data.
+
+    DATA:
+      agency_test_data          TYPE tt_agency_test_data,
+      agency_mock_data          TYPE STANDARD TABLE OF zagency,
+      reported                  TYPE RESPONSE FOR REPORTED LATE  zi_agencytp.
+
+    agency_test_data = VALUE #(
+        ( agency_id = '1' phone_number = '+49 1234'    country_code = 'EN'  exp_country_code = 'EN' )
+        ( agency_id = '2' phone_number = '+49 1234'                         exp_country_code = 'DE' )
+        ( agency_id = '3' phone_number = '0049 1234'                        exp_country_code = 'DE' )
+        ( agency_id = '4' phone_number = '0089 1234'                        exp_country_code = ''   )
+        ( agency_id = '5' phone_number = '+89 1234'                         exp_country_code = ''   )
+        ( agency_id = '6' phone_number = '+1 1234'                          exp_country_code = 'US' )
+        ( agency_id = '7' phone_number = '+358 1234'                        exp_country_code = 'FI' )
+      ).
+    agency_mock_data = CORRESPONDING #( agency_test_data ).
+    cds_test_environment->insert_test_data( agency_mock_data ).
+
+    class_under_test->determinecountrycode(
+      EXPORTING
+        keys     = CORRESPONDING #( agency_test_data MAPPING agencyid = agency_id EXCEPT * )
+      CHANGING
+        reported = reported
+    ).
+
+    cl_abap_unit_assert=>assert_initial( act = reported ).
+
+    READ ENTITIES OF zi_agencytp IN LOCAL MODE
+        ENTITY zagency
+          FIELDS ( countrycode ) WITH CORRESPONDING #( agency_test_data MAPPING agencyid = agency_id EXCEPT * )
+        RESULT DATA(agencies_afterwards).
+
+    cl_abap_unit_assert=>assert_equals(
+        exp = lines( agency_test_data )
+        act = lines( agencies_afterwards )
+      ).
+
+    LOOP AT agency_test_data INTO DATA(agency).
+      cl_abap_unit_assert=>assert_equals(
+          exp = agency-exp_country_code
+          act = agencies_afterwards[ KEY entity  agencyid = agency-agency_id ]-countrycode
+        ).
+    ENDLOOP.
+  ENDMETHOD.
+
+
+  METHOD determinediallingcode.
+    TYPES BEGIN OF ts_agency_test_data.
+    INCLUDE TYPE zagency.
+    TYPES exp_phone_number TYPE zagency-phone_number.
+    TYPES END OF ts_agency_test_data.
+    TYPES tt_agency_test_data TYPE STANDARD TABLE OF ts_agency_test_data.
+
+    DATA:
+      agency_test_data          TYPE tt_agency_test_data,
+      agency_mock_data          TYPE STANDARD TABLE OF zagency,
+      reported                  TYPE RESPONSE FOR REPORTED LATE  zi_agencytp.
+
+    agency_test_data = VALUE #(
+        ( agency_id = '1' country_code = 'EN'  phone_number = '+49'   exp_phone_number = '+49'  )
+        ( agency_id = '2' country_code = 'EN'  phone_number = '0049'  exp_phone_number = '0049' )
+        ( agency_id = '3' country_code = 'DE'                         exp_phone_number = '+49'  )
+        ( agency_id = '4' country_code = 'XX'                         exp_phone_number = '' )
+      ).
+    agency_mock_data = CORRESPONDING #( agency_test_data ).
+    cds_test_environment->insert_test_data( agency_mock_data ).
+
+    class_under_test->determinediallingcode(
+      EXPORTING
+        keys     = CORRESPONDING #( agency_test_data MAPPING agencyid = agency_id EXCEPT * )
+      CHANGING
+        reported = reported
+    ).
+
+    cl_abap_unit_assert=>assert_initial( act = reported ).
+
+    READ ENTITIES OF zi_agencytp IN LOCAL MODE
+        ENTITY zagency
+          FIELDS ( phonenumber ) WITH CORRESPONDING #( agency_test_data MAPPING agencyid = agency_id EXCEPT * )
+        RESULT DATA(agencies_afterwards).
+
+    cl_abap_unit_assert=>assert_equals(
+        exp = lines( agency_test_data )
+        act = lines( agencies_afterwards )
+      ).
+
+    LOOP AT agency_test_data INTO DATA(agency).
+      cl_abap_unit_assert=>assert_equals(
+          exp = agency-exp_phone_number
+          act = agencies_afterwards[ KEY entity  agencyid = agency-agency_id ]-phonenumber
+        ).
+    ENDLOOP.
+  ENDMETHOD.
+
+ENDCLASS.

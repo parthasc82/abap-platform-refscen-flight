@@ -1,0 +1,10 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZCUSTOMER"
+    ],
+    "ASSOCIATED": [
+      "I_COUNTRY"
+    ]
+  }
+}

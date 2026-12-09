@@ -1,0 +1,5 @@
+CLASS zbp_r_traveltp_rec DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zr_traveltp_rec.
+ENDCLASS.
+
+CLASS zbp_r_traveltp_rec IMPLEMENTATION.
+ENDCLASS.

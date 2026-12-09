@@ -1,0 +1,21 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZI_AGENCY",
+      "ZI_CUSTOMER",
+      "ZI_OVERALL_STATUS_VH",
+      "ZI_OVERALL_STATUS_VH_TEXT",
+      "ZI_TRAVEL_M"
+    ],
+    "ASSOCIATED": [
+      "ZC_BOOKING_PROCESSOR_M",
+      "ZI_AGENCY",
+      "ZI_BOOKING_M",
+      "ZI_CUSTOMER",
+      "ZI_OVERALL_STATUS_VH"
+    ],
+    "BASE": [
+      "ZI_TRAVEL_M"
+    ]
+  }
+}

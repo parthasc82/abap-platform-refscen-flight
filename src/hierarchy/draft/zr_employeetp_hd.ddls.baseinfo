@@ -1,0 +1,12 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZI_EMPLOYEE_HD"
+    ],
+    "ASSOCIATED": [
+      "ZR_AGENCYTP_HD",
+      "ZR_EMPLOYEETP_HD",
+      "I_CURRENCY"
+    ]
+  }
+}

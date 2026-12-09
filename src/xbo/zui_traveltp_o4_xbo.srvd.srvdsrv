@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Def for Entity Travel'
+define service ZUI_TRAVELTP_O4_XBO {
+  expose ZC_TRAVELTP_XBO as Travel;
+}

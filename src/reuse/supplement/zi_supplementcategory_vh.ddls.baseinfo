@@ -1,0 +1,10 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZSUPPLCAT"
+    ],
+    "ASSOCIATED": [
+      "ZI_SUPPLEMENTCATEGORY_VH_T"
+    ]
+  }
+}

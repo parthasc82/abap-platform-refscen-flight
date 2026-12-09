@@ -1,0 +1,6 @@
+@EndUserText.label: 'Agency'
+@AbapCatalog.extensibility.extensible: true
+@ObjectModel.leadingEntity.name: 'ZC_AgencyTP'
+define service ZUI_AGENCY {
+  expose ZC_AgencyTP as Agency;
+}

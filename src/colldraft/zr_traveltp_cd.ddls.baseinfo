@@ -1,0 +1,10 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZA_TRAVEL_CD"
+    ],
+    "ASSOCIATED": [
+      "ZR_BOOKINGTP_CD"
+    ]
+  }
+}

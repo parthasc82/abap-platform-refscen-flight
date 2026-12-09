@@ -1,0 +1,10 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZBOOK_STAT"
+    ],
+    "ASSOCIATED": [
+      "ZI_BOOKING_STATUS_VH_TEXT"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZTRVL_STAT"
+    ],
+    "ASSOCIATED": [
+      "ZI_TRAVEL_STATUS_VH_TEXT"
+    ]
+  }
+}

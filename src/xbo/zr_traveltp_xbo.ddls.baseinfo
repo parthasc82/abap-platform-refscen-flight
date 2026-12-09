@@ -1,0 +1,10 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZA_TRVL_XBO"
+    ],
+    "ASSOCIATED": [
+      "ZR_AGENCYTP_XBO"
+    ]
+  }
+}

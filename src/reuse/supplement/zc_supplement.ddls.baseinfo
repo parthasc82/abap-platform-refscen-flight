@@ -1,0 +1,17 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZI_SUPPLEMENT",
+      "ZI_SUPPLEMENTCATEGORY_VH",
+      "ZI_SUPPLEMENTCATEGORY_VH_T",
+      "ZI_SUPPLEMENTTEXT"
+    ],
+    "ASSOCIATED": [
+      "ZI_SUPPLEMENTCATEGORY_VH",
+      "I_CURRENCY"
+    ],
+    "BASE": [
+      "ZI_SUPPLEMENT"
+    ]
+  }
+}

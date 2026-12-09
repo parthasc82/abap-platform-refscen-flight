@@ -1,0 +1,17 @@
+interface;
+use draft;
+extensible;
+use side effects;
+
+define behavior for ZI_AgencyTP alias ZAgency
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Resume;
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Prepare;
+}

@@ -1,0 +1,11 @@
+@EndUserText.label: 'Mapping role for ZC_TravelTP_CD'
+@MappingRole: true
+define role ZC_TravelTP_CD {
+  grant
+    select
+      on
+        ZC_TravelTP_CD
+          where
+            inheriting conditions from entity ZR_TravelTP_CD default true;
+            
+}

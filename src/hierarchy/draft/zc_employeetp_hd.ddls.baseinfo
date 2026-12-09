@@ -1,0 +1,17 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZR_AGENCYTP_HD",
+      "ZR_EMPLOYEETP_HD"
+    ],
+    "ASSOCIATED": [
+      "ZC_AGENCYTP_HD",
+      "ZC_EMPLOYEETP_HD",
+      "ZR_AGENCYTP_HD",
+      "I_CURRENCY"
+    ],
+    "BASE": [
+      "ZR_EMPLOYEETP_HD"
+    ]
+  }
+}

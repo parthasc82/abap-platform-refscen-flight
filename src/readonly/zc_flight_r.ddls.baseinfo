@@ -1,0 +1,14 @@
+{
+  "BASEINFO": {
+    "FROM": [
+      "ZI_CARRIER",
+      "ZI_FLIGHT_R"
+    ],
+    "ASSOCIATED": [
+      "ZI_CARRIER"
+    ],
+    "BASE": [
+      "ZI_FLIGHT_R"
+    ]
+  }
+}

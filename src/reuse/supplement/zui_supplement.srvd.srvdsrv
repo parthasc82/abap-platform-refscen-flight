@@ -1,0 +1,5 @@
+@EndUserText.label: 'Supplement Maintenance'
+@ObjectModel.leadingEntity.name: 'ZC_Supplement'
+define service ZUI_Supplement {
+  expose ZC_Supplement as Supplement;
+}
